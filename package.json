@@ -1,0 +1,18 @@
+{
+  "name": "algo-lab",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "算法实验室 —— 从零基础到 408 / 面试的系统算法学习站",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^7.1.3"
+  }
+}
