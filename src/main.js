@@ -24,6 +24,8 @@ app.append(renderHeader(), main, renderFooter());
 defineRoutes([
   { path: '/', page: 'home', title: '学习路线' },
   { path: '/ch/:slug', page: 'chapter' },
+  { path: '/templates', page: 'templates', title: '手撕模板墙' },
+  { path: '/problems', page: 'problems', title: '题单映射' },
   { path: '/notebook', page: 'notebook', title: '错题本' },
   { path: '/about', page: 'about', title: '关于与资料' },
   { path: '*', page: 'notFound', title: '页面不存在' },
@@ -31,7 +33,7 @@ defineRoutes([
 
 let cleanup = null;
 
-function routeTo(matched) {
+async function routeTo(matched) {
   const { route, params, path } = matched;
   if (cleanup) {
     try {
@@ -44,7 +46,19 @@ function routeTo(matched) {
   disposeAllPlayers();
   container.innerHTML = '';
   window.scrollTo({ top: 0, behavior: 'instant' });
-  setActiveNav(path.startsWith('/ch') || path === '/' ? 'home' : path === '/notebook' ? 'notebook' : path === '/about' ? 'about' : '');
+  setActiveNav(
+    path.startsWith('/ch') || path === '/'
+      ? 'home'
+      : path === '/notebook'
+      ? 'notebook'
+      : path === '/templates'
+      ? 'templates'
+      : path === '/problems'
+      ? 'problems'
+      : path === '/about'
+      ? 'about'
+      : ''
+  );
   refreshStreakChip();
 
   const routeKey = getState().settings.route || 'sde';
@@ -66,6 +80,17 @@ function routeTo(matched) {
     case 'notebook':
       cleanup = renderNotebook(container) || null;
       break;
+    case 'templates': {
+      // 模板墙带 23 个模板 × 3 种语言的代码，按需加载，避免拖慢首屏
+      const mod = await import('./pages/templates.js');
+      cleanup = mod.renderTemplates(container) || null;
+      break;
+    }
+    case 'problems': {
+      const mod = await import('./pages/problems.js');
+      cleanup = mod.renderProblems(container) || null;
+      break;
+    }
     case 'about':
       cleanup = renderAbout(container) || null;
       break;

@@ -20,6 +20,23 @@ const C = new Set([
 
 const C_BUILTIN = new Set(['malloc', 'free', 'printf', 'scanf', 'memset', 'memcpy', 'strlen', 'swap']);
 
+const JAVA = new Set([
+  'public', 'private', 'protected', 'class', 'interface', 'static', 'final', 'abstract', 'extends',
+  'implements', 'this', 'super', 'new', 'null', 'true', 'false', 'synchronized', 'instanceof',
+  'import', 'package', 'throws', 'throw', 'try', 'catch', 'finally', 'byte', 'short', 'Integer',
+  'String', 'StringBuilder', 'Character', 'Boolean', 'Long', 'Double', 'List', 'ArrayList', 'Map',
+  'HashMap', 'Set', 'HashSet', 'Deque', 'ArrayDeque', 'Queue', 'LinkedList', 'PriorityQueue',
+  'Stack', 'Arrays', 'Collections', 'Objects', 'Math', 'TreeNode', 'ListNode', 'Node', 'Iterator',
+]);
+
+const CPP = new Set([
+  ...C,
+  'class', 'public', 'private', 'protected', 'template', 'typename', 'namespace', 'using', 'new',
+  'delete', 'nullptr', 'auto', 'vector', 'string', 'unordered_map', 'unordered_set', 'map', 'set',
+  'queue', 'stack', 'priority_queue', 'pair', 'sort', 'size_t', 'cout', 'endl', 'min', 'max',
+  'INT_MAX', 'INT_MIN', 'swap', 'begin', 'end', 'push_back', 'pop_back', 'emplace_back',
+]);
+
 const TOKEN_RE =
   /(\/\/[^\n]*|#[^\n]*)|("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)/g;
 
@@ -29,8 +46,8 @@ function escapeHtml(str) {
 
 export function highlightLine(line, lang = 'py') {
   const isPy = lang === 'py';
-  const kws = isPy ? PY : C;
-  const builtins = isPy ? PY_BUILTIN : C_BUILTIN;
+  const kws = isPy ? PY : lang === 'java' ? JAVA : lang === 'cpp' ? CPP : C;
+  const builtins = isPy ? PY_BUILTIN : lang === 'java' ? JAVA : lang === 'cpp' ? CPP : C_BUILTIN;
   let out = '';
   let last = 0;
   for (const m of line.matchAll(TOKEN_RE)) {

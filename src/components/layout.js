@@ -41,8 +41,10 @@ export function renderHeader() {
       </a>
       <nav class="nav">
         <a href="#/" data-nav="home">学习路线</a>
+        <a href="#/templates" data-nav="templates">手撕模板</a>
+        <a href="#/problems" data-nav="problems">题单</a>
         <a href="#/notebook" data-nav="notebook">错题本</a>
-        <a href="#/about" data-nav="about">关于与资料</a>
+        <a href="#/about" data-nav="about">关于</a>
       </nav>
       <div class="topbar-right">
         <span class="streak-chip" title="连续学习天数">${icons.flame}<b>${streak()}</b> 天</span>

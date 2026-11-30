@@ -4,7 +4,7 @@ import { mountQuiz } from '../components/quiz.js';
 import { highlightCode } from '../highlight.js';
 import { esc, icons, toast, progressRing } from '../components/ui.js';
 import { chapterState, touchChapter, markDone, quizStats, chapterProgress } from '../store.js';
-import { siblings } from '../data/chapters.js';
+import { siblings, orderedChapters } from '../data/chapters.js';
 
 const pad = (n) => String(n).padStart(2, '0');
 
@@ -12,6 +12,9 @@ export function renderChapter(root, chapter, routeKey) {
   touchChapter(chapter.id);
   const quiz = chapter.quiz || [];
   const { prev, next } = siblings(chapter.id, routeKey);
+  const routeList = orderedChapters(routeKey);
+  const pos = routeList.findIndex((c) => c.id === chapter.id);
+  const routeNo = pos >= 0 ? pos : chapter.num;
 
   let sectionNo = 0;
   const toc = [];
@@ -142,7 +145,7 @@ export function renderChapter(root, chapter, routeKey) {
 
       <div>
         <header class="chapter-head">
-          <div class="crumb"><a href="#/">首页</a> <span>/</span> <span>第 ${pad(chapter.num)} 章</span></div>
+          <div class="crumb"><a href="#/">首页</a> <span>/</span> <span>第 ${pad(routeNo)} 章</span></div>
           <h1>${esc(chapter.title)}</h1>
           <div class="muted" style="margin-top:6px;font-size:14px">${esc(chapter.subtitle)}</div>
           <p class="lead">${chapter.lead}</p>
@@ -300,6 +303,27 @@ export function renderChapter(root, chapter, routeKey) {
       history.replaceState(null, '', `#/ch/${chapter.slug}`);
     });
   });
+
+  // 支持 #/ch/slug?lab=xxx 直接定位到某个动画（题单页 / 模板墙跳转用）
+  const rawQuery = window.location.hash.split('?')[1] || '';
+  const labParam = new URLSearchParams(rawQuery).get('lab');
+  if (labParam) {
+    const jump = () => {
+      const node = document.getElementById(`lab-${labParam}`);
+      if (!node) return;
+      const html = document.documentElement;
+      const prevBehavior = html.style.scrollBehavior;
+      html.style.scrollBehavior = 'auto'; // 绕过全局 smooth，保证从题单页跳过来时一次到位
+      const y = node.getBoundingClientRect().top + window.scrollY - 78;
+      window.scrollTo({ top: y, behavior: 'auto' });
+      html.style.scrollBehavior = prevBehavior;
+      node.classList.add('lab-flash');
+      setTimeout(() => node.classList.remove('lab-flash'), 1800);
+    };
+    requestAnimationFrame(jump);
+    // 动画实验是渲染后再挂载的，高度会变，所以多点几次直到位置稳定
+    [260, 700, 1400].forEach((ms) => setTimeout(jump, ms));
+  }
 
   return () => {
     window.removeEventListener('scroll', onScroll);

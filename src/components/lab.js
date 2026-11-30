@@ -71,6 +71,7 @@ export function mountLab(host, def, index) {
             <option value="1.5">1.5×</option>
             <option value="2">2×</option>
           </select>
+          <button class="ctrl" data-act="full" aria-label="全屏查看动画" title="全屏查看动画">⛶</button>
         </div>
       </div>
       <aside class="lab-side">
@@ -193,8 +194,7 @@ export function mountLab(host, def, index) {
   section.querySelector('[data-act="play"]').addEventListener('click', () => player.toggle());
   section.querySelector('[data-act="prev"]').addEventListener('click', () => player.prev());
   section.querySelector('[data-act="next"]').addEventListener('click', () => player.next());
-  section.querySelector('[data-act="reset"]').addEventListener('click', () => player.reset());
-  range.addEventListener('input', () => {
+  section.querySelector('[data-act="reset"]').addEventListener('click', () => player.reset());  range.addEventListener('input', () => {
     player.pause();
     player.seek(Number(range.value));
   });
@@ -203,6 +203,21 @@ export function mountLab(host, def, index) {
     setSpeed(speedSel.value);
   });
 
+  // 全屏查看：窄屏上动画被压得太小，放大到整屏看
+  const fullBtn = section.querySelector('[data-act="full"]');
+  const toggleFull = () => {
+    const on = section.classList.toggle('is-full');
+    document.body.classList.toggle('lab-fulling', on);
+    fullBtn.textContent = on ? '⤡' : '⛶';
+    fullBtn.setAttribute('aria-label', on ? '退出全屏' : '全屏查看动画');
+    fullBtn.setAttribute('title', on ? '退出全屏' : '全屏查看动画');
+  };
+  fullBtn.addEventListener('click', toggleFull);
+  const onKey = (e) => {
+    if (e.key === 'Escape' && section.classList.contains('is-full')) toggleFull();
+  };
+  document.addEventListener('keydown', onKey);
+
   rebuild();
 
   return {
@@ -210,6 +225,9 @@ export function mountLab(host, def, index) {
     player,
     destroy: () => {
       clearTimeout(timer);
+      document.removeEventListener('keydown', onKey);
+      section.classList.remove('is-full');
+      document.body.classList.remove('lab-fulling');
       player.destroy();
     },
   };

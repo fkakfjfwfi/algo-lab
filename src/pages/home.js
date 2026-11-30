@@ -14,6 +14,7 @@ export function renderHome(root) {
   const route = getRoute(routeKey);
   const stats = overallStats(chapters);
   const list = orderedChapters(routeKey);
+  const labTotal = chapters.reduce((acc, ch) => acc + Object.keys(ch.labs || {}).length, 0);
 
   const firstUndone = list.find((ch) => chapterProgress(ch, (ch.quiz || []).length) < 1);
   const continueHref = firstUndone ? `#/ch/${firstUndone.slug}` : `#/ch/${list[0].slug}`;
@@ -24,7 +25,7 @@ export function renderHome(root) {
         <div class="hero-eyebrow"><span class="dot"></span> 零基础 · 可交互 · 双路线</div>
         <h1>把算法<span class="grad">真正看懂</span>，<br>而不是把代码背下来。</h1>
         <p class="hero-sub">
-          11 个专题、25 个可单步的 Canvas 动画、110+ 道带解析的自测。
+          ${chapters.length} 个专题、${labTotal} 个可单步的 Canvas 动画、${stats.quizTotal} 道带解析的自测。
           每个结论都标清楚 408 考法、面试问法、复杂度与权威出处，进度只存在你自己的浏览器里。
         </p>
         <div class="hero-actions">
