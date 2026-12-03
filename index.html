@@ -3,12 +3,53 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="算法实验室：零基础起步，用可交互动画把数据结构与算法真正看懂。覆盖 408 考研与求职面试双路线。" />
+    <meta name="description" content="算法实验室：零基础起步，用可交互动画把数据结构与算法真正看懂。13 个专题、31 个 Canvas 动画、138 道带解析自测、23 个手撕模板、85 道题单映射，覆盖 408 考研与求职面试双路线。" />
     <meta name="theme-color" content="#070b14" />
     <title>算法实验室 · 从零基础到 408 / 面试</title>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="算法实验室" />
+    <meta property="og:title" content="算法实验室 · 13 个专题 / 31 个交互动画 / 138 道自测" />
+    <meta property="og:description" content="用 Canvas 动画把数据结构与算法真正看懂：复杂度、链表、树、图、DP、串与 KMP、B 树与 B+ 树。双路线覆盖 408 考研与求职面试，附手撕模板墙与题单映射。" />
+    <meta property="og:url" content="https://fkakfjfwfi.github.io/algo-lab/" />
+    <meta property="og:image" content="https://fkakfjfwfi.github.io/algo-lab/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="算法实验室 · 从零基础到 408 / 面试" />
+    <meta name="twitter:description" content="13 个专题、31 个可单步 Canvas 动画、138 道带解析自测，覆盖 408 考研与求职双路线。" />
+    <meta name="twitter:image" content="https://fkakfjfwfi.github.io/algo-lab/og-cover.png" />
+
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070b14'/%3E%3Cpath d='M8 22 L14 10 L18 18 L24 8' stroke='%2322d3ee' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='8' r='2.5' fill='%23a78bfa'/%3E%3C/svg%3E" />
+    <style>
+      /* 首屏静态正文：JS 未执行时也能看到内容，也方便搜索引擎抓取 */
+      #boot {
+        max-width: 860px; margin: 0 auto; padding: 48px 22px 64px;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        color: #e7eefb; background: #070b14; line-height: 1.75;
+      }
+      #boot a { color: #22d3ee; text-decoration: none; border-bottom: 1px solid rgba(34, 211, 238, 0.35); }
+      #boot .boot-brand { display: flex; align-items: baseline; gap: 10px; font-weight: 800; }
+      #boot .boot-brand span { font-size: 12.5px; color: #8b9bb4; font-weight: 600; letter-spacing: 0.18em; }
+      #boot h1 { font-size: clamp(24px, 4vw, 34px); line-height: 1.3; margin: 22px 0 12px; letter-spacing: -0.01em; }
+      #boot h1 b { color: #22d3ee; font-weight: 800; }
+      #boot .boot-sub { color: #a9b7cd; font-size: 15px; margin-bottom: 6px; }
+      #boot h2 { font-size: 14px; margin: 26px 0 10px; color: #cdd8ea; letter-spacing: 0.06em; }
+      #boot ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px 18px; }
+      #boot li { font-size: 13.5px; color: #a9b7cd; border-left: 2px solid #1f2b3d; padding-left: 10px; }
+      #boot .boot-actions { margin-top: 26px; display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+      #boot .boot-loading { margin-top: 22px; font-size: 12.5px; color: #8b9bb4; }
+      #boot .boot-noscript { margin-top: 10px; font-size: 12.5px; color: #fbbf24; }
+      html[data-theme='light'] #boot { background: #f5f7fb; color: #0e1729; }
+      html[data-theme='light'] #boot .boot-sub, html[data-theme='light'] #boot li { color: #3d4c63; }
+      html[data-theme='light'] #boot li { border-left-color: #d8e0ec; }
+      html[data-theme='light'] #boot h2 { color: #0e1729; }
+    </style>
   </head>
   <body>
+    <div id="boot"><!--BOOT--></div>
     <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
   </body>

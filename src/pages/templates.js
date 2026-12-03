@@ -54,17 +54,17 @@ export function renderTemplates(root) {
         <div class="tpl-search">
           <input type="search" data-q placeholder="搜模板名、易错点、题号…" aria-label="搜索模板" />
         </div>
-        <div class="tpl-langs" role="tablist" aria-label="代码语言">
+        <div class="tpl-langs" aria-label="代码语言">
           ${LANGS.map(
             (l) =>
-              `<button class="lang-tab ${l.key === lang ? 'active' : ''}" data-lang="${l.key}" role="tab" aria-selected="${
+              `<button class="lang-tab ${l.key === lang ? 'active' : ''}" data-lang="${l.key}" aria-pressed="${
                 l.key === lang
               }">${l.label}</button>`
           ).join('')}
         </div>
       </div>
 
-      <div class="tpl-cats" role="tablist" aria-label="模板分类">
+      <div class="tpl-cats" aria-label="模板分类">
         <button class="chip ${cat === 'all' ? 'active' : ''}" data-cat="all">全部 <i>${templates.length}</i></button>
         ${TEMPLATE_CATEGORIES.map((c) => {
           const n = templates.filter((t) => t.cat === c.key).length;
@@ -188,7 +188,7 @@ export function renderTemplates(root) {
         open.add(id);
         root.querySelectorAll('[data-lang]').forEach((n) => {
           n.classList.toggle('active', n.dataset.lang === lang);
-          n.setAttribute('aria-selected', String(n.dataset.lang === lang));
+          n.setAttribute('aria-pressed', String(n.dataset.lang === lang));
         });
         paintList();
         bindCardEvents();
@@ -216,7 +216,7 @@ export function renderTemplates(root) {
       lang = btn.dataset.lang;
       root.querySelectorAll('[data-lang]').forEach((n) => {
         n.classList.toggle('active', n === btn);
-        n.setAttribute('aria-selected', String(n === btn));
+        n.setAttribute('aria-pressed', String(n === btn));
       });
       paintList();
       bindCardEvents();

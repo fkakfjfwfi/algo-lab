@@ -6,7 +6,7 @@ export default {
   id: 'ch04',
   slug: 'hash',
   num: 4,
-  title: '哈希表',
+  title: '散列表（哈希表）',
   subtitle: '用空间换时间，把查找从 O(n) 压到平均 O(1)',
   level: 2,
   minutes: 65,

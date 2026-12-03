@@ -19,7 +19,7 @@ html[data-theme='dark'] {
   --line-strong: rgba(148, 163, 184, 0.32);
   --text: #e7eefb;
   --text-2: #a9b7cd;
-  --muted: #71819a;
+  --muted: #8b9bb4;
   --cyan: #22d3ee;
   --cyan-soft: rgba(34, 211, 238, 0.12);
   --violet: #a78bfa;
@@ -48,16 +48,16 @@ html[data-theme='light'] {
   --line-strong: rgba(15, 23, 42, 0.22);
   --text: #0e1729;
   --text-2: #3d4c63;
-  --muted: #64748b;
-  --cyan: #0891b2;
-  --cyan-soft: rgba(8, 145, 178, 0.1);
+  --muted: #55637a;
+  --cyan: #0c6478;
+  --cyan-soft: rgba(12, 100, 120, 0.1);
   --violet: #7c3aed;
   --violet-soft: rgba(124, 58, 237, 0.09);
-  --green: #059669;
+  --green: #047857;
   --green-soft: rgba(5, 150, 105, 0.1);
-  --amber: #b45309;
+  --amber: #92400e;
   --amber-soft: rgba(180, 83, 9, 0.1);
-  --rose: #e11d48;
+  --rose: #be123c;
   --rose-soft: rgba(225, 29, 72, 0.09);
   --blue: #2563eb;
   --shadow: 0 18px 44px -24px rgba(15, 23, 42, 0.35);
@@ -176,6 +176,8 @@ code, pre { font-family: var(--font-mono); }
   color: #04121c; transition: all 0.18s var(--ease); white-space: nowrap;
 }
 html[data-theme='light'] .btn { color: #fff; }
+html[data-theme='light'] .btn-ghost { color: var(--text-2); }
+html[data-theme='light'] .btn-ghost:hover { color: var(--cyan); }
 .btn:hover { transform: translateY(-1px); filter: brightness(1.06); box-shadow: 0 10px 26px -12px var(--cyan); }
 .btn:active { transform: none; }
 .btn-ghost {

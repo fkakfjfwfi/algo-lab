@@ -10,6 +10,9 @@ const DIFF = {
   hard: { label: '困难', color: 'rose' },
 };
 
+/** 官方题单的题量，用于在 tab 上诚实标注「本站覆盖 n / 总题量」 */
+const SET_TOTAL = { hot100: 100, offer: 75 };
+
 export function renderProblems(root) {
   let set = 'hot100';
   let keyword = '';
@@ -37,17 +40,19 @@ export function renderProblems(root) {
         <div class="tpl-search">
           <input type="search" data-q placeholder="搜题名、题号、手法…" aria-label="搜索题目" />
         </div>
-        <div class="tpl-langs" role="tablist" aria-label="题单">
-          ${PROBLEM_SETS.map(
-            (s) =>
-              `<button class="lang-tab ${s.key === set ? 'active' : ''}" data-set="${s.key}" role="tab" aria-selected="${
-                s.key === set
-              }">${esc(s.name)}</button>`
-          ).join('')}
+        <div class="tpl-langs" aria-label="题单">
+          ${PROBLEM_SETS.map((s) => {
+            const n = problems.filter((p) => p.sets.includes(s.key)).length;
+            const total = SET_TOTAL[s.key];
+            const label = total ? `${esc(s.name)} · ${n}/${total}` : `${esc(s.name)} · ${n}`;
+            return `<button class="lang-tab ${s.key === set ? 'active' : ''}" data-set="${s.key}" aria-pressed="${
+              s.key === set
+            }">${label}</button>`;
+          }).join('')}
         </div>
       </div>
 
-      <div class="tpl-cats" role="tablist" aria-label="主题">
+      <div class="tpl-cats" aria-label="主题">
         <button class="chip active" data-topic="all">全部主题</button>
         ${topics
           .map((t) => `<button class="chip" data-topic="${esc(t)}">${esc(t)}</button>`)
@@ -138,7 +143,7 @@ export function renderProblems(root) {
       set = btn.dataset.set;
       root.querySelectorAll('[data-set]').forEach((n) => {
         n.classList.toggle('active', n === btn);
-        n.setAttribute('aria-selected', String(n === btn));
+        n.setAttribute('aria-pressed', String(n === btn));
       });
       paintList();
     });

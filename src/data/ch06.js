@@ -6,7 +6,7 @@ export default {
   id: 'ch06',
   slug: 'binary-search',
   num: 6,
-  title: '二分查找',
+  title: '折半查找（二分查找）',
   subtitle: '每次排除一半，但写对边界比背模板更难',
   level: 3,
   minutes: 60,

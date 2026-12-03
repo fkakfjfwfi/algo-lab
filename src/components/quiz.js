@@ -13,7 +13,7 @@ export function mountQuiz(host, chapter, { onChange } = {}) {
   wrap.className = 'quiz';
   wrap.innerHTML = `
     <div class="quiz-bar">
-      <div><span class="score" data-score>0</span><span class="mono muted"> / ${quiz.length}</span>
+      <div><span class="score" data-score role="status" aria-live="polite">0</span><span class="mono muted"> / ${quiz.length}</span>
         <div class="stat-note" data-acc>尚未作答</div>
       </div>
       <div class="spacer"></div>
@@ -52,15 +52,15 @@ export function mountQuiz(host, chapter, { onChange } = {}) {
           <div class="q-stem">${q.q}</div>
           <span class="badge">${TYPE_LABEL[q.type] || '概念'}</span>
         </div>
-        <div class="q-options">
+        <div class="q-options" role="group" aria-label="第 ${qi + 1} 题选项">
           ${q.options
             .map(
               (opt, oi) =>
-                `<button class="opt" data-oi="${oi}"><span class="key">${'ABCD'[oi]}</span><span>${opt}</span></button>`
+                `<button class="opt" data-oi="${oi}" aria-pressed="false"><span class="key">${'ABCD'[oi]}</span><span>${opt}</span></button>`
             )
             .join('')}
         </div>
-        <div class="q-explain"><b>解析：</b>${q.explain}</div>
+        <div class="q-explain" aria-live="polite"><b>解析：</b>${q.explain}</div>
       `;
       list.appendChild(card);
 
@@ -70,6 +70,8 @@ export function mountQuiz(host, chapter, { onChange } = {}) {
       const paint = (chosen) => {
         optNodes.forEach((node, oi) => {
           node.disabled = true;
+          node.setAttribute('aria-disabled', 'true');
+          node.setAttribute('aria-pressed', String(oi === chosen));
           if (oi === q.answer) node.classList.add('correct');
           else if (oi === chosen) node.classList.add('wrong');
         });

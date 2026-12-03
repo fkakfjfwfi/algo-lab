@@ -172,7 +172,7 @@ export function renderChapter(root, chapter, routeKey) {
               ${codeHtml}
               <button class="btn btn-ghost btn-sm copy-btn" data-copy>${icons.copy}<span>复制</span></button>
             </div>
-            <pre data-code-body></pre>
+            <pre data-code-body tabindex="0" aria-label="本章完整代码"></pre>
           </div>
         </section>
 
@@ -300,7 +300,9 @@ export function renderChapter(root, chapter, routeKey) {
       if (!node) return;
       const y = node.getBoundingClientRect().top + window.scrollY - 78;
       window.scrollTo({ top: y, behavior: 'smooth' });
-      history.replaceState(null, '', `#/ch/${chapter.slug}`);
+      // 保留 ?lab= 查询：否则点一下目录就会把「深链到某个动画」的地址抹成章节首页
+      const qs = window.location.hash.split('?')[1];
+      history.replaceState(null, '', `#/ch/${chapter.slug}` + (qs ? `?${qs}` : ''));
     });
   });
 

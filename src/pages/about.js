@@ -1,7 +1,7 @@
 /** 关于页：使用方法、资料来源、部署说明、数据管理 */
 import { RES } from '../data/resources.js';
 import { chapters } from '../data/chapters.js';
-import { resetAll, overallStats } from '../store.js';
+import { resetAll, overallStats, exportState } from '../store.js';
 import { toast, esc } from '../components/ui.js';
 
 export function renderAbout(root) {
@@ -70,18 +70,15 @@ export function renderAbout(root) {
         </div>
         <div class="about-card card">
           <h3>部署到 GitHub Pages</h3>
-          <p>项目已内置 GitHub Actions 工作流，推送到 main 分支即自动构建发布：</p>
+          <p>构建产物是纯静态文件，推到 <code>gh-pages</code> 分支即可发布（当前站点就是这么部署的）：</p>
           <div class="code-card" style="margin-top:10px">
             <div class="code-card-head"><div class="dots"><i></i><i></i><i></i></div><span class="mono" style="font-size:11.5px;color:var(--muted)">终端</span></div>
-            <pre style="max-height:none">git init
-git add .
-git commit -m "feat: 算法实验室"
-git branch -M main
-git remote add origin https://github.com/&lt;你的用户名&gt;/&lt;仓库名&gt;.git
-git push -u origin main</pre>
+            <pre style="max-height:none">npm run build
+# 把 dist/ 的内容推到 gh-pages 分支根目录
+git push origin gh-pages</pre>
           </div>
-          <p style="margin-top:10px">然后在仓库 Settings → Pages 中把 Source 设为 <code>GitHub Actions</code>。几分钟后访问
-            <code>https://&lt;用户名&gt;.github.io/&lt;仓库名&gt;/</code> 即可。</p>
+          <p style="margin-top:10px">仓库 Settings → Pages → Source 选择 <code>Deploy from a branch</code> +
+            <code>gh-pages</code> 即可。若要每次推送自动发布，需仓库令牌带 <code>workflow</code> 权限并提交 GitHub Actions 工作流。</p>
           <p style="margin-top:8px">本地开发：<code>npm install</code> → <code>npm run dev</code>；构建：<code>npm run build</code>。</p>
         </div>
       </div>
@@ -90,7 +87,16 @@ git push -u origin main</pre>
       <div class="about-card card">
         <p>当前学习数据：总进度 ${stats.progress}%，已答 ${stats.answered} 题，正确率 ${stats.accuracy}%，连续学习 ${stats.streak} 天。</p>
         <p style="margin-top:8px">所有数据只保存在当前浏览器的 localStorage 中，清理浏览器数据或换设备会丢失。不会上传到任何服务器。</p>
-        <div style="margin-top:14px"><button class="btn btn-ghost btn-sm" data-reset>清空全部学习数据</button></div>
+        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-sm" data-export>导出进度 JSON</button>
+          <label class="btn btn-ghost btn-sm" style="cursor:pointer">
+            导入进度 JSON<input type="file" accept="application/json,.json" hidden data-import />
+          </label>
+          <button class="btn btn-ghost btn-sm" data-reset>清空全部学习数据</button>
+        </div>
+        <p class="muted" style="margin-top:10px;font-size:12.5px">
+          换电脑 / 换浏览器时：先在旧设备导出，再在新设备导入，进度、错题本、打卡记录都会恢复。
+        </p>
       </div>
 
       <p class="muted" style="font-size:12px;margin-top:26px">
@@ -104,6 +110,32 @@ git push -u origin main</pre>
     resetAll();
     toast('已清空学习数据');
     renderAbout(root);
+  });
+
+  root.querySelector('[data-export]')?.addEventListener('click', () => {
+    const data = JSON.stringify(exportState(), null, 2);
+    const blob = new Blob([data], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `algolab-progress-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast('进度已导出');
+  });
+
+  root.querySelector('[data-import]')?.addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const data = JSON.parse(text);
+      if (!data || typeof data !== 'object' || !data.chapters) throw new Error('格式不对');
+      if (!window.confirm('导入会覆盖当前浏览器的学习数据，确定继续？')) return;
+      localStorage.setItem('algolab.state.v1', JSON.stringify(data));
+      location.reload();
+    } catch (err) {
+      toast('导入失败：不是有效的进度文件', 'bad');
+    }
   });
   return () => {};
 }

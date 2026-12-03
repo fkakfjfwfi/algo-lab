@@ -71,7 +71,7 @@ export function renderHome(root) {
           <h2 class="section-title" style="margin:0">学习路线</h2>
           <p class="muted" style="font-size:13px;margin-top:6px;max-width:560px">${route.desc}</p>
         </div>
-        <div class="tabs" role="tablist">
+        <div class="tabs">
           <button class="tab ${routeKey === 'sde' ? 'active' : ''}" data-route="sde">求职面试 <span class="tab-sub">高频优先</span></button>
           <button class="tab ${routeKey === 'exam' ? 'active' : ''}" data-route="exam">408 考研 <span class="tab-sub">大纲顺序</span></button>
         </div>

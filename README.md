@@ -98,3 +98,23 @@ Vite · 原生 ES Modules · Canvas 2D · CSS 变量双主题 · Hash Router · 
 ## 许可
 
 本项目代码用于个人学习与教学演示。外部链接、课程与题目版权归各自作者与平台所有。
+
+## 工程细节（2026-12 增补）
+
+- **首屏静态正文**：`index.html` 里内联了一段 `#boot` 静态内容（站点简介 + 13 章目录 + 入口链接），
+  JS 接管后自动移除。作用是让搜索引擎与「未执行 JS」的场景也能看到正文。
+  构建时由 `scripts/boot.mjs` 从 `chapters.js` 自动生成注入，新增章节无需手工维护。
+- **离线可用**：`public/sw.js` 提供页面网络优先、静态资源缓存优先的极简 Service Worker；
+  仅在 https 下注册。`public/manifest.webmanifest` + `icon-192/512.png` 支持「添加到主屏幕」。
+- **全站搜索**：`Ctrl/Cmd + K` 或 `/` 打开命令面板，可搜章节、小节、动画、手撕模板与题目。
+- **打印**：`@media print` 隐藏顶栏、目录、动画与控制条，白底黑字输出考点与复杂度表。
+- **无障碍**：双主题均通过 axe-core 的 wcag2a/2aa 检查（0 violation）；自测选项带 `aria-pressed` 与 `aria-live`。
+- **数据可携带**：关于页支持导出 / 导入进度 JSON。
+
+### 构建
+
+```bash
+npm run build   # vite build + scripts/boot.mjs 注入首屏正文
+```
+
+`public/` 下的文件会被原样复制到 `dist/` 根目录（robots.txt / sitemap.xml / 404.html / manifest / sw.js / 图标）。

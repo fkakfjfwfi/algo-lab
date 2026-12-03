@@ -2,8 +2,9 @@ import './styles/base.css';
 import './styles/app.css';
 import { defineRoutes, startRouter } from './router.js';
 import { renderHeader, renderFooter, setActiveNav, refreshStreakChip } from './components/layout.js';
+import { initSearch } from './components/search.js';
 import { disposeAllPlayers } from './viz/engine.js';
-import { getState } from './store.js';
+import { getState, setTheme } from './store.js';
 import { chapterBySlug, getRoute } from './data/chapters.js';
 import { renderHome } from './pages/home.js';
 import { renderChapter, renderNotFound } from './pages/chapter.js';
@@ -12,6 +13,17 @@ import { renderAbout } from './pages/about.js';
 
 const app = document.getElementById('app');
 app.innerHTML = '';
+// 首屏静态正文（index.html 里的 #boot）在应用接管后移除
+document.getElementById('boot')?.remove();
+
+// 首次访问跟随系统主题；用户手动切过就不再覆盖
+try {
+  if (!localStorage.getItem('algolab.state.v1') && window.matchMedia?.('(prefers-color-scheme: light)').matches) {
+    setTheme('light');
+  }
+} catch {
+  /* 隐私模式下 localStorage 不可用，保持默认主题 */
+}
 
 const main = document.createElement('main');
 main.className = 'main';
@@ -100,3 +112,15 @@ async function routeTo(matched) {
 }
 
 startRouter(routeTo);
+
+// 全站搜索（Ctrl/Cmd + K 或 /）
+initSearch();
+
+// 离线可用：注册 Service Worker（只在 https 下注册，本地 dev 不影响）
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
+      /* 注册失败不影响正常使用 */
+    });
+  });
+}

@@ -76,7 +76,7 @@ export function mountLab(host, def, index) {
       </div>
       <aside class="lab-side">
         <div class="side-tabs"><button class="side-tab active">Python · 对照代码</button></div>
-        <div class="code-scroll"><pre class="code-block"></pre></div>
+        <div class="code-scroll" tabindex="0" role="group" aria-label="对照代码（可用键盘滚动）"><pre class="code-block"></pre></div>
         <div class="lab-note">${def.note || '动画与右侧代码同步：执行到哪一行，对应代码就会高亮。'}</div>
       </aside>
     </div>
@@ -98,7 +98,7 @@ export function mountLab(host, def, index) {
     const div = document.createElement('div');
     div.className = 'code-line';
     div.dataset.line = i + 1;
-    div.innerHTML = `<span class="ln">${i + 1}</span><span class="src">${highlightLine(line, 'py')}</span>`;
+    div.innerHTML = `<span class="ln" aria-hidden="true">${i + 1}</span><span class="src">${highlightLine(line, 'py')}</span>`;
     return div;
   });
   codeWrap.append(...codeLines);
