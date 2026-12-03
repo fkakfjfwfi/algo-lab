@@ -1,4 +1,4 @@
-import{e as u,t as b,c as L,i as j,h as q}from"./index-C165SkNM.js";import{l as S}from"./lc-slugs-CPY8yoYV.js";const v=[{key:"sort",name:"排序与选择"},{key:"binary",name:"二分"},{key:"pointer",name:"双指针与窗口"},{key:"link",name:"链表"},{key:"tree",name:"树"},{key:"graph",name:"图与并查集"},{key:"stack",name:"栈与单调栈"},{key:"string",name:"字符串"},{key:"design",name:"设计题"}],d=[{id:"quick-sort",name:"快速排序（随机 pivot + 三路分区）",cat:"sort",freq:"high",time:"平均 O(n log n)，最坏 O(n²)",space:"O(log n) 递归栈",when:"让你手写一个原地、不稳定的 O(n log n) 排序时直接掏这版，重复元素多也不会退化。",pitfall:["分区边界写成 lo <= hi 递归会栈溢出，必须 lo >= hi 立刻返回","有序数组一定要随机选 pivot，固定取首元素直接退化 O(n²)","三路分区里 a[i] > pivot 换进来的是未判定元素，此时 i 不能自增"],chapter:"ch05",leetcode:[912,215],java:`class Solution {
+const e=[{key:"sort",name:"排序与选择"},{key:"binary",name:"二分"},{key:"pointer",name:"双指针与窗口"},{key:"link",name:"链表"},{key:"tree",name:"树"},{key:"graph",name:"图与并查集"},{key:"stack",name:"栈与单调栈"},{key:"string",name:"字符串"},{key:"design",name:"设计题"}],t=[{id:"quick-sort",name:"快速排序（随机 pivot + 三路分区）",cat:"sort",freq:"high",time:"平均 O(n log n)，最坏 O(n²)",space:"O(log n) 递归栈",when:"让你手写一个原地、不稳定的 O(n log n) 排序时直接掏这版，重复元素多也不会退化。",pitfall:["分区边界写成 lo <= hi 递归会栈溢出，必须 lo >= hi 立刻返回","有序数组一定要随机选 pivot，固定取首元素直接退化 O(n²)","三路分区里 a[i] > pivot 换进来的是未判定元素，此时 i 不能自增"],chapter:"ch05",leetcode:[912,215],java:`class Solution {
   public int[] sortArray(int[] nums) {
     sort(nums, 0, nums.length - 1);
     return nums;
@@ -2308,69 +2308,4 @@ private:
     }
     return pi;
   }
-};`}],x={high:{label:"高频",color:"green"},mid:{label:"中频",color:"amber"},low:{label:"低频",color:"violet"}},m=[{key:"java",label:"Java",hl:"java"},{key:"python",label:"Python",hl:"py"},{key:"cpp",label:"C++",hl:"cpp"}],T=()=>{const l=d.length,o=d.filter(n=>n.freq==="high").length,g=d.reduce((n,a)=>n+(a.java||"").split(`
-`).length,0);return[["模板",`${l} 个`,"cyan"],["高频必背",`${o} 个`,"green"],["Java 代码量",`${g} 行`,"violet"]]};function C(l){let o="all",g="",n="java";const a=new Set(["quick-sort"]);l.innerHTML=`
-    <div class="page-enter">
-      <header class="tpl-hero">
-        <div class="hero-eyebrow"><span class="dot"></span> 手撕环节 · 面试前 30 分钟过一遍</div>
-        <h1>手撕模板墙</h1>
-        <p class="hero-sub">
-          23 个模板，全部是能在白板/记事本里现场默写、并直接通过 LeetCode 的完整实现。
-          默认给 Java（国内校招主语言），可切 Python / C++。每个模板都写了「什么时候掏出来」和「最容易挂的地方」。
-        </p>
-        <div class="hero-meta">
-          ${T().map(([e,t,i])=>`<span class="stat-pill">${e} <b class="t-${i}">${t}</b></span>`).join("")}
-        </div>
-      </header>
-
-      <div class="tpl-toolbar">
-        <div class="tpl-search">
-          <input type="search" data-q placeholder="搜模板名、易错点、题号…" aria-label="搜索模板" />
-        </div>
-        <div class="tpl-langs" role="tablist" aria-label="代码语言">
-          ${m.map(e=>`<button class="lang-tab ${e.key===n?"active":""}" data-lang="${e.key}" role="tab" aria-selected="${e.key===n}">${e.label}</button>`).join("")}
-        </div>
-      </div>
-
-      <div class="tpl-cats" role="tablist" aria-label="模板分类">
-        <button class="chip ${o==="all"?"active":""}" data-cat="all">全部 <i>${d.length}</i></button>
-        ${v.map(e=>{const t=d.filter(i=>i.cat===e.key).length;return`<button class="chip ${o===e.key?"active":""}" data-cat="${e.key}">${u(e.name)} <i>${t}</i></button>`}).join("")}
-      </div>
-
-      <div class="tpl-list" data-list></div>
-    </div>
-  `;const f=l.querySelector("[data-list]"),w=l.querySelector("[data-q]");function y(e){const t=L.get(e.chapter),i=x[e.freq]||x.mid,s=a.has(e.id),h=e[n]||"",N=h.split(`
-`).length;return`
-      <article class="tpl-card ${s?"open":""}" data-id="${e.id}">
-        <div class="tpl-head" data-toggle="${e.id}">
-          <div class="tpl-title-row">
-            <h3>${u(e.name)}</h3>
-            <span class="badge ${i.color}">${i.label}</span>
-            <span class="badge">${u((v.find(r=>r.key===e.cat)||{}).name||"")}</span>
-            <span class="tpl-spacer"></span>
-            <span class="tpl-toggle">${s?"收起 −":"展开代码 +"}</span>
-          </div>
-          <p class="tpl-when">${u(e.when)}</p>
-          <div class="tpl-foot">
-            <span class="mono muted">时间 ${u(e.time)}</span>
-            <span class="mono muted">空间 ${u(e.space)}</span>
-            ${t?`<a class="badge cyan" href="#/ch/${t.slug}" style="text-decoration:none">去看第 ${t.num} 章动画 →</a>`:""}
-            ${(e.leetcode||[]).map(r=>`<a class="tpl-lc" href="${S(r)}" target="_blank" rel="noopener noreferrer">LC ${r}</a>`).join("")}
-          </div>
-        </div>
-        ${s?`<div class="tpl-pits">
-                <div class="tpl-pits-title">最容易挂的地方</div>
-                <ul>${(e.pitfall||[]).map(r=>`<li>${u(r)}</li>`).join("")}</ul>
-              </div>
-              <div class="tpl-code-wrap">
-                <div class="code-card-head">
-                  <div class="dots"><i></i><i></i><i></i></div>
-                  <span class="badge">${m.find(r=>r.key===n).label} · ${N} 行</span>
-                  <span class="tpl-spacer"></span>
-                  <button class="btn btn-ghost btn-sm" data-copy="${e.id}">${j.copy}<span>复制</span></button>
-                  ${m.filter(r=>r.key!==n).map(r=>`<button class="btn btn-ghost btn-sm" data-switch="${e.id}:${r.key}">切到 ${r.label}</button>`).join("")}
-                </div>
-                <pre class="tpl-code">${q(h,m.find(r=>r.key===n).hl)}</pre>
-              </div>`:""}
-      </article>
-    `}function k(){const e=g.trim().toLowerCase();return d.filter(t=>o!=="all"&&t.cat!==o?!1:e?[t.name,t.when,t.time,...t.pitfall||[],`lc${(t.leetcode||[]).join(" lc")}`].join(" ").toLowerCase().includes(e):!0)}function c(){const e=k();if(!e.length){f.innerHTML='<div class="empty-state"><div class="big">∅</div><p>没有匹配的模板，换个关键词试试。</p></div>';return}const t=v.map(s=>s.key),i={high:0,mid:1,low:2};e.sort((s,h)=>(i[s.freq]??1)-(i[h.freq]??1)||t.indexOf(s.cat)-t.indexOf(h.cat)),f.innerHTML=e.map(y).join("")}function p(){f.querySelectorAll("[data-toggle]").forEach(e=>{e.addEventListener("click",t=>{if(t.target.closest("a"))return;const i=e.dataset.toggle;a.has(i)?a.delete(i):a.add(i),c(),p()})}),f.querySelectorAll("[data-copy]").forEach(e=>{e.addEventListener("click",async()=>{const t=d.find(i=>i.id===e.dataset.copy);try{await navigator.clipboard.writeText(t[n]||""),b("已复制 "+m.find(i=>i.key===n).label+" 版本")}catch{b("浏览器拒绝了复制权限","bad")}})}),f.querySelectorAll("[data-switch]").forEach(e=>{e.addEventListener("click",()=>{const[t,i]=e.dataset.switch.split(":");n=i,a.add(t),l.querySelectorAll("[data-lang]").forEach(s=>{s.classList.toggle("active",s.dataset.lang===n),s.setAttribute("aria-selected",String(s.dataset.lang===n))}),c(),p()})})}return w.addEventListener("input",()=>{g=w.value,c(),p()}),l.querySelectorAll("[data-cat]").forEach(e=>{e.addEventListener("click",()=>{o=e.dataset.cat,l.querySelectorAll("[data-cat]").forEach(t=>t.classList.toggle("active",t===e)),c(),p()})}),l.querySelectorAll("[data-lang]").forEach(e=>{e.addEventListener("click",()=>{n=e.dataset.lang,l.querySelectorAll("[data-lang]").forEach(t=>{t.classList.toggle("active",t===e),t.setAttribute("aria-selected",String(t===e))}),c(),p()})}),c(),p(),()=>{}}export{C as renderTemplates};
+};`}];export{e as TEMPLATE_CATEGORIES,t as templates};
